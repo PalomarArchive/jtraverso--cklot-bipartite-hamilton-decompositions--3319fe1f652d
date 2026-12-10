@@ -1,0 +1,44 @@
+name = "cklot_bipartite"
+version = "0.1.0"
+defaultTargets = ["CKLOTBipartite", "CKLOTBipartiteChallenge", "CKLOTBipartiteSolution"]
+requiresModuleSystem = true
+
+[leanOptions]
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc3"
+
+[[require]]
+name = "robust_expansion_palomar"
+git = "https://github.com/jtraverso/overfull-criteria"
+rev = "6a0889ebb68dbdc519b629453f0cf203b83d65be"
+
+[[require]]
+name = "walecki"
+git = "https://github.com/jtraverso/walecki-decompositions"
+rev = "5e8a6eab7b0c8dacc4eb41b5c480bb90ed449a0e"
+
+[[require]]
+name = "cklot_hd"
+git = "https://github.com/jtraverso/dense-hamilton-decompositions"
+rev = "7243fec7887727e79d09ef3c87530e99556430e1"
+
+[[require]]
+name = "cklot_two_cliques"
+git = "https://github.com/jtraverso/cklot-two-cliques-hamilton-decompositions"
+rev = "9abc84c7fce098c398060c31f78fbce84df19392"
+
+[[lean_lib]]
+name = "CKLOTBipartite"
+globs = ["CKLOTBipartite.+"]
+
+[[lean_lib]]
+name = "CKLOTBipartiteChallenge"
+roots = ["CKLOTBipartiteChallenge"]
+
+[[lean_lib]]
+name = "CKLOTBipartiteSolution"
+roots = ["CKLOTBipartiteSolution"]

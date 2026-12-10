@@ -1,0 +1,19 @@
+{
+  "challenge_module": "CKLOTBipartiteChallenge",
+  "solution_module": "CKLOTBipartiteSolution",
+  "theorem_names": [
+    "CKLOT.theorem138"
+  ],
+  "definition_names": [
+    "CKLOT.pairs",
+    "CKLOT.CycChain",
+    "CKLOT.IsEpsBipartite",
+    "CKLOT.Theorem138"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

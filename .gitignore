@@ -1,0 +1,8 @@
+.lake/
+*.olean
+*.ilean
+.env
+.env.*
+*.log
+checks/
+papers/

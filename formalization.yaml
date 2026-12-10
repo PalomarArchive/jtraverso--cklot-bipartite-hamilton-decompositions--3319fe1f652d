@@ -1,0 +1,177 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Edge-disjoint Hamilton cycles in near-bipartite graphs (Csaba–Kühn–Lo–Osthus–Treglown, Theorem 1.3.8)"
+  description: >-
+    A Lean 4 / Mathlib proof of Theorem 1.3.8 of Csaba–Kühn–Lo–Osthus–Treglown, Proof of the
+    1-factorization and Hamilton decomposition conjectures (Memoirs AMS 244, 2016;
+    arXiv:1401.4159), the near-bipartite case of their Hamilton cycle results
+    (CKLOT.theorem138 : CKLOT.Theorem138). The statement says: for every real α > 0 there exist a
+    real ε_ex > 0 and a natural number n₀ such that the following holds for every finite type V
+    with n = |V| ≥ n₀, every simple graph F on V and every natural number D. Suppose F is
+    ε_ex-bipartite, every vertex of F has degree at least (1/2 − ε_ex)·n, and F has a spanning
+    subgraph G (G ≤ F) that is D-regular with n/100 ≤ D ≤ (1/2 − α)·n and D even. Then F contains
+    D/2 edge-disjoint Hamilton cycles (integer division; D/2 is exact because D is even).
+    ε_ex-bipartite means there is a set A with |A| = ⌊n/2⌋ such that e(A) ≤ ε_ex·n² and
+    e(V ∖ A) ≤ ε_ex·n² (IsEpsBipartite, written with ordered pairs as #(pairs F A A) ≤ 2ε_ex·n²
+    and #(pairs F Aᶜ Aᶜ) ≤ 2ε_ex·n²). The Hamilton cycles are given as D/2 lists T s, each without
+    repetitions and containing every vertex, with relations E s on V such that cyclically
+    consecutive entries of T s are E s-related (CycChain). Each E s is symmetric and contained in
+    the adjacency of F, and E s and E t share no pair for s ≠ t. Whenever the hypotheses hold with
+    n ≥ 1, D is even and at least n/100 > 0, so D ≥ 2 and (1/2 − α)·n ≥ 2. Then n ≥ 5, and the
+    lists are genuine Hamilton cycles. For n = 0 the conclusion is trivial. For α ≥ 1/2 the
+    hypotheses force n = 0, so the statement is vacuous there. The quantifier order is the
+    memoir's ("for each α > 0 there are ε_ex > 0 and n₀ ∈ ℕ"). In the proof ε_ex is an explicit
+    function of α (BipTheorem138Final.lean): α₀ = min(α, 1/8), ε = 1/10240, p = α₀/1000,
+    η = ε²α₀/16, K = 2⌈384/(ε²p)⌉ + 2, ε₄ = η/(1000K), ε₃ = ε₄/(16000K²), ε₂ = 2ε₃²/9,
+    θ = (p³ε/32768)³, ε₀ = ηθp/(10⁶K²), β = ε₀ε₂²ε₄²/(10⁸K⁶), ε_ex = (β/32)². n₀ is obtained from
+    an existence statement and is not computed. Mathlib does not contain this result.
+  authors:
+    - "Juan Pablo Traverso Gianini"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Juan Pablo Traverso Gianini"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C45", "05C70", "05C35"]
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "Proof of the 1-factorization and Hamilton decomposition conjectures"
+    authors:
+      - "B. Csaba"
+      - "D. Kühn"
+      - "A. Lo"
+      - "D. Osthus"
+      - "A. Treglown"
+    id: "doi:10.1090/memo/1154"
+    type: "paper"
+    location: "Theorem 1.3.8 (Memoirs of the American Mathematical Society 244 (2016), no. 1154; arXiv:1401.4159; proof in §4.6, using §§4.2–4.3, §4.6 and §5.5)"
+    relationship: "formalizes"
+    note: >-
+      Theorem 1.3.8 with the memoir's quantifiers. The proof follows the memoir: bi-frameworks
+      and Lemmas 4.2.4–4.2.11 with Corollary 4.2.12, the (K, m, ε, ε₁, ε₂)-partition of
+      Lemma 4.3.1, Lemmas 4.3.2–4.3.9 and Corollary 4.3.10 (balanced exceptional systems),
+      Lemma 4.6.1 with Proposition 5.5.1 and Lemmas 5.5.2–5.5.3, and the assembly of §4.6. The
+      memoir's hierarchy of constants is replaced by explicit numerical hypotheses and explicit
+      polynomial choices (listed in the project description). Lemma 4.6.1 is used with μ = 0
+      (only lower degree bounds are needed). Some intermediate statements are restated with
+      explicit numerical hypotheses or in strengthened forms; see fidelity.divergences. The
+      formalization is by a different author; the memoir's authors were not involved.
+    license: "all rights reserved"
+    author_endorsement: "none"
+
+related_formalizations:
+  - id: "PALOMAR-2026-12-09-000030 (jtraverso/cklot-two-cliques-hamilton-decompositions @ 9abc84c)"
+    relationship: "builds-on"
+    note: >-
+      Pinned dependency (Theorem 1.3.3 of the same memoir). 47 of its modules are imported, not
+      copied. They provide edge counting between vertex sets (pairs), the trichotomy, cyclic lists
+      (CycChain), frameworks and exceptional systems, random partitions and weighted sampling, and
+      the Chapter 5 machinery (Walecki orderings, Lemma 5.1.1, 1-factors, merging, Lemma 5.4.1
+      for home-local path sequences). The files BipGenFactors, BipGenMerge, BipGenMergeOne,
+      BipGenMergeAll and BipGenHamilton generalise the 1-factor, merging and Lemma 5.4.1
+      arguments of this entry from home-local matchings to the general balanced path sequences
+      of the bipartite case. Their proofs follow the entry's proofs.
+  - id: "PALOMAR-2026-11-30-000040 (jtraverso/dense-hamilton-decompositions @ 7243fec)"
+    relationship: "builds-on"
+    note: >-
+      Pinned dependency. Its module DenseHamDecomp.Robust (neighbour counting, robust expansion of
+      dense graphs) is imported. BipDirRobust proves the digraph analogue (dense digraphs are
+      robust outexpanders) along the same lines.
+  - id: "PALOMAR-2026-11-22-000032 v2 (jtraverso/overfull-criteria @ 6a0889e)"
+    relationship: "builds-on"
+    note: >-
+      Pinned dependency (also the version required by PALOMAR-2026-12-09-000030): robust
+      expanders, Hamilton cycles in robust outexpanders, Vizing's theorem with equitable
+      recolouring, Hall-type and flow lemmas (Gale–Ryser for prescribed degrees), sparse cut
+      merging, uniform sampling. Imported, not copied.
+  - id: "PALOMAR-2026-11-08-000007 (jtraverso/walecki-decompositions @ 5e8a6ea)"
+    relationship: "builds-on"
+    note: "Pinned dependency, used through PALOMAR-2026-12-09-000030 (Walecki orderings)."
+
+status:
+  scope: >-
+    Theorem 1.3.8 (near-bipartite case: D/2 edge-disjoint Hamilton cycles), with ε_ex explicit in
+    α and n₀ not computed. Not formalized here: Theorem 1.3.5 (Hamilton decompositions in the
+    bipartite case), which needs the bipartite robust decomposition lemma (Lemma 4.5.3) and §4.7,
+    and the assembly of Theorems 1.1.1 and 1.1.3.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+fidelity:
+  divergences: >-
+    (a) "n ≥ n₀" is uniform over all finite vertex types in a fixed universe. (b) Hamilton cycles
+    are lists without repetitions through every vertex whose cyclically consecutive entries are
+    related by a symmetric relation E s contained in F. Edge-disjointness is the pairwise
+    disjointness of the relations E s. Each E s may contain pairs that are not cycle edges; this
+    only strengthens disjointness. For n ≥ 5, the only non-vacuous case with n ≥ 1, these are
+    exactly D/2 edge-disjoint Hamilton cycles of F. (c) ε_ex-bipartite counts e(A) as half the
+    number of ordered adjacent pairs inside A. A has size ⌊n/2⌋, as in §1.3.1. (d) Gaps and
+    remarks on the proof, none of them a false statement of the memoir (numbering of the
+    development notes). G-B1: Lemma 4.2.8 is cited in the memoir (Kühn–Lo–Osthus–Staden,
+    Corollary 5.4) and is proved here directly. G-B2, G-B7, G-B9, G-B11, G-B12, G-B14: steps of
+    Lemmas 4.2.7, 4.3.4, 4.3.5 and 4.3.9 that the memoir leaves implicit are argued explicitly,
+    with constants adjusted (for example 14(a + b) ≤ D in Lemma 4.2.7). G-B3: some bounds of
+    Lemma 4.3.5 and Corollary 4.3.7 were read from the PDF. G-B4: the omitted proof of
+    Lemma 5.5.2 is replaced by an explicit decomposition of K_{K,K} (K even). G-B5, G-B19, G-B22:
+    Lemma 5.4.1 is proved for the general balanced extensions (BE1)–(BE3) with acyclic path
+    sequences, with consistency recovered through the heads of the first-step arcs. G-B8,
+    G-B10, G-B13: the hierarchy in Lemmas 4.3.2, 4.3.3 and 4.3.9 is replaced by explicit
+    hypotheses (for example K²ε ≤ ε₁), with an averaging form of the slice degree bound. G-B15,
+    G-B16: consistency with J* is made explicit through a presentation of the fictive pairs.
+    G-B20, G-B21: Lemma 5.5.3 uses a greedy choice in one global pair of sparse reserves instead
+    of exact perfect-matching decompositions per group. G-B23: in §4.6 the number k of cycles of
+    Corollary 4.3.10 is chosen so that the exceptional systems split into K/2 equal groups, which
+    changes ε₄ by a negligible amount. G-B24: Lemma 4.6.1 is used with μ = 0 and a fixed small η
+    in place of μ = 1/K, so p ≲ α/10 and K ≳ 192/(ε²p). The constants ε' and β of §4.6 are
+    taken equal.
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        Statement design, the proofs in CKLOTBipartite/**/*.lean (written under the author's
+        direction in ten sessions, some with parallel sub-agents) and the Palomar packaging.
+        Checked with Lean against the pinned dependencies (per-module compilation), #print axioms,
+        and a comparison of the elaborated Challenge and Solution statements and definitions
+        (pp.all) (Lean v4.35.0-rc3, Mathlib c55e6e786f49471c72fbddbec5415808896aec1e).
+      cost:
+        wall_time: "about seven days"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Natural-language instructions in Spanish, directed by the author."
+  spend_usd: "subscription-based"
+  notes: >-
+    The result was chosen by the human author. The Lean proofs are AI-generated (Claude Opus 5.5
+    via Claude Code) and mechanically verified: no sorry, axioms limited to propext,
+    Classical.choice and Quot.sound, identical elaborated statements and definitions in the
+    Challenge and the Solution.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI agent in Claude Code, acting for the author)"
+  notes: >-
+    Agent review by Claude Opus 5.5, separate from the mechanical verification. The statement
+    was compared with the memoir's text of Theorem 1.3.8 and the definition of ε-bipartite in
+    §1.3.1. Degenerate parameters were checked: n = 0 (trivial conclusion), α ≥ 1/2 (vacuous),
+    and the smallest non-vacuous sizes (D ≥ 2, n ≥ 5, so the lists are Hamilton cycles). The
+    empty graph is ε-bipartite for ε ≥ 0, and ε-bipartiteness is monotone
+    (isEpsBipartite_bot, isEpsBipartite_mono). No independent human review has been performed.
+    The result is published; no mathematical novelty is claimed.
+
+alignment:
+  namespace: "CKLOT"
+  statements:
+    - {source: "CKLOT Theorem 1.3.8 (F ε_ex-bipartite, δ(F) ≥ (1/2 − ε_ex)n, D-regular G ≤ F with n/100 ≤ D ≤ (1/2 − α)n, D even ⇒ D/2 edge-disjoint Hamilton cycles in F)", lean: "CKLOT.theorem138", module: "CKLOTBipartiteChallenge", status: "proved"}
+
+acknowledgements: >-
+  Mathlib and the Lean community.
